@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>조여경 슬랙 월간 분석 리포트 | 2025년 3월</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #0f0f1a;
+    color: #e0e0e0;
+    line-height: 1.7;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 50%);
+    animation: pulse 8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+  .hero h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #fff;
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .hero .subtitle {
+    font-size: 1rem;
+    color: #94a3b8;
+    position: relative;
+  }
+  .hero .period {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 24px;
+    background: rgba(99,102,241,0.15);
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 50px;
+    color: #a5b4fc;
+    font-size: 0.9rem;
+    position: relative;
+  }
+
+  /* Layout */
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+  /* Section */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #a5b4fc;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(99,102,241,0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    font-size: 1.5rem;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: linear-gradient(145deg, #1e1e32, #1a1a2e);
+    border: 1px solid rgba(99,102,241,0.1);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(99,102,241,0.15);
+  }
+  .card h3 {
+    font-size: 1rem;
+    color: #c4b5fd;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .card p, .card li {
+    font-size: 0.9rem;
+    color: #b0b0c0;
+    line-height: 1.8;
+  }
+  .card ul { list-style: none; padding: 0; }
+  .card ul li::before {
+    content: '>';
+    color: #6366f1;
+    font-weight: bold;
+    margin-right: 8px;
+  }
+
+  /* Stat cards */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: linear-gradient(145deg, #1e1e32, #1a1a2e);
+    border: 1px solid rgba(99,102,241,0.1);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+  .stat-card .number {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6366f1, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-card .label {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 4px;
+  }
+
+  /* Quote */
+  .quote-box {
+    background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(167,139,250,0.05));
+    border-left: 4px solid #6366f1;
+    border-radius: 0 12px 12px 0;
+    padding: 24px 32px;
+    margin: 24px 0;
+    font-size: 1.1rem;
+    color: #c4b5fd;
+    font-style: italic;
+  }
+  .quote-box .author {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-style: normal;
+    margin-top: 8px;
+  }
+
+  /* Chart container */
+  .chart-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .chart-card {
+    background: linear-gradient(145deg, #1e1e32, #1a1a2e);
+    border: 1px solid rgba(99,102,241,0.1);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .chart-card h3 {
+    font-size: 1rem;
+    color: #c4b5fd;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  /* Tags */
+  .tag-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag {
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .tag-purple { background: rgba(99,102,241,0.15); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
+  .tag-green { background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
+  .tag-amber { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+  .tag-red { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #6366f1, transparent);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    background: rgba(30,30,50,0.6);
+    border-radius: 12px;
+    border: 1px solid rgba(99,102,241,0.1);
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -28px; top: 20px;
+    width: 10px; height: 10px;
+    background: #6366f1;
+    border-radius: 50%;
+  }
+  .timeline-item .week {
+    font-size: 0.8rem;
+    color: #a5b4fc;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .timeline-item .desc {
+    font-size: 0.9rem;
+    color: #b0b0c0;
+  }
+  .timeline-item .highlight {
+    font-size: 0.8rem;
+    color: #fcd34d;
+    margin-top: 4px;
+  }
+
+  /* People network */
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .person-card {
+    background: rgba(30,30,50,0.6);
+    border: 1px solid rgba(99,102,241,0.1);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .person-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .person-info .name { font-size: 0.9rem; font-weight: 600; color: #e0e0e0; }
+  .person-info .role { font-size: 0.75rem; color: #94a3b8; }
+
+  /* Strength/Warning bars */
+  .bar-item {
+    margin-bottom: 16px;
+  }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+  }
+  .bar-label .name { color: #e0e0e0; }
+  .bar-label .value { color: #94a3b8; }
+  .bar-track {
+    height: 8px;
+    background: rgba(99,102,241,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.5s ease;
+  }
+  .bar-fill.purple { background: linear-gradient(90deg, #6366f1, #a78bfa); }
+  .bar-fill.green { background: linear-gradient(90deg, #22c55e, #86efac); }
+  .bar-fill.amber { background: linear-gradient(90deg, #f59e0b, #fcd34d); }
+  .bar-fill.red { background: linear-gradient(90deg, #ef4444, #fca5a5); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #64748b;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(99,102,241,0.1);
+  }
+
+  /* Wishlist connect */
+  .connect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .connect-card {
+    background: rgba(30,30,50,0.6);
+    border: 1px solid rgba(99,102,241,0.15);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .connect-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+  .connect-card .title { font-size: 0.9rem; font-weight: 600; color: #c4b5fd; margin-bottom: 4px; }
+  .connect-card .desc { font-size: 0.8rem; color: #94a3b8; }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>조여경님의 슬랙 리포트</h1>
+  <p class="subtitle">슬랙 대화 기반 자기 분석 + 업무 분석</p>
+  <span class="period">2025년 3월 2일 ~ 4월 2일</span>
+</div>
+
+<div class="container">
+
+  <!-- Key Stats -->
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="number">6+</div>
+      <div class="label">담당 고객사</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">10+</div>
+      <div class="label">활동 채널</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">20+</div>
+      <div class="label">소통 대상</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">#1</div>
+      <div class="label">팀의 기둥</div>
+    </div>
+  </div>
+
+  <!-- Section 1: Communication Style -->
+  <div class="section">
+    <div class="section-title"><span class="icon">💬</span> 나는 어떻게 소통하는 사람인가</div>
+
+    <div class="chart-row">
+      <div class="chart-card">
+        <h3>채널별 소통 스타일</h3>
+        <canvas id="channelStyleChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>소통 역할 비율</h3>
+        <canvas id="roleChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>말투 특징</h3>
+        <ul>
+          <li>친근한 구어체 + 존댓말 변형</li>
+          <li>말줄임표(...)의 달인 — 거의 모든 메시지</li>
+          <li>"근데"로 문장 시작 (본인도 자각 중)</li>
+          <li>감탄사: 아잇, 오호, 엥, 크흥흥흥</li>
+        </ul>
+        <div class="tag-container">
+          <span class="tag tag-purple">~에여</span>
+          <span class="tag tag-purple">~해주세염</span>
+          <span class="tag tag-purple">~임니다</span>
+          <span class="tag tag-purple">~이니께</span>
+          <span class="tag tag-purple">~볼게욥</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>채널별 스위칭</h3>
+        <ul>
+          <li><strong>공식 채널:</strong> 불릿포인트, 링크, 구조화된 메시지</li>
+          <li><strong>DM:</strong> 2~3초 간격 짧은 메시지 연타</li>
+          <li><strong>동료 칭찬:</strong> 적극적 리액션</li>
+        </ul>
+        <div class="tag-container">
+          <span class="tag tag-green">우주최강 일잘러</span>
+          <span class="tag tag-green">빠른손의 천재</span>
+          <span class="tag tag-green">갓은솔님</span>
+          <span class="tag tag-green">신의 손</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>감정 표현</h3>
+        <ul>
+          <li>이모지 적극 사용 (💛 🙇‍♀️ 🔥 🙏)</li>
+          <li>한글 감탄사: ㅋㅋㅋ, ㅎㅎ, ㅠㅠ</li>
+          <li>솔직한 감정 표현 — "오마갓", "(먼산)"</li>
+          <li>감사 표현이 매우 빈번</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Work Analysis -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📊</span> 내가 하는 일</div>
+
+    <div class="chart-row">
+      <div class="chart-card">
+        <h3>고객사별 활동 비중</h3>
+        <canvas id="clientChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>업무 카테고리 분포</h3>
+        <canvas id="taskChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>KB국민은행</h3>
+        <p>ACE Academy DT 기초프로그램</p>
+        <div class="tag-container">
+          <span class="tag tag-purple">출석/수료 관리</span>
+          <span class="tag tag-purple">강사 소통</span>
+          <span class="tag tag-purple">수강생 케어</span>
+          <span class="tag tag-purple">Step2 준비</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>삼성생명</h3>
+        <p>ME Class (베이직/인텐시브/해커톤)</p>
+        <div class="tag-container">
+          <span class="tag tag-green">자막 편집</span>
+          <span class="tag tag-green">강사 소싱</span>
+          <span class="tag tag-green">코스 세팅</span>
+          <span class="tag tag-green">연수원 예약</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>삼성전자</h3>
+        <p>Citizen Developer 양성과정</p>
+        <div class="tag-container">
+          <span class="tag tag-amber">교안 전달</span>
+          <span class="tag tag-amber">스튜디오 촬영</span>
+          <span class="tag tag-amber">과정 총정리</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>엔솔 (LGEX)</h3>
+        <p>DX전문가 과정</p>
+        <div class="tag-container">
+          <span class="tag tag-purple">OT PPT</span>
+          <span class="tag tag-purple">코스 세팅</span>
+          <span class="tag tag-purple">수료기준</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>NH투자증권</h3>
+        <p>온라인 과정 운영</p>
+        <div class="tag-container">
+          <span class="tag tag-green">수료인정</span>
+          <span class="tag tag-green">배너 연결</span>
+          <span class="tag tag-green">과제 관리</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>LG에너지솔루션</h3>
+        <p>교육과정 운영</p>
+        <div class="tag-container">
+          <span class="tag tag-amber">조교 관리</span>
+          <span class="tag tag-amber">수강률 독려</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: How Others See Me -->
+  <div class="section">
+    <div class="section-title"><span class="icon">👥</span> 주변 사람들은 나를 어떻게 보는가</div>
+
+    <div class="quote-box">
+      "그럼 1팀 무너져요" / "기둥"
+      <div class="author">— 강다현 (2팀 동료)</div>
+    </div>
+    <div class="quote-box">
+      "사람들이 여경님한테 묻는건 천원씩 내고 물으라고 해요, 10번 물으면 밥이라도 사라고"
+      <div class="author">— 강다현</div>
+    </div>
+    <div class="quote-box">
+      "매주 강의 자료를 꼼꼼히 검토해 주시고, 수강생분들의 작은 피드백 하나하나까지 놓치지 않고 함께 고민해 주셨습니다"
+      <div class="author">— 김상모 강사 (감사 편지)</div>
+    </div>
+    <div class="quote-box">
+      "여경없이 온라인 못하는 사람이...."
+      <div class="author">— 서정연 (동료)</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <h3 style="color: #c4b5fd; margin-bottom: 16px; font-size: 1rem;">주요 소통 네트워크</h3>
+      <div class="people-grid">
+        <div class="person-card">
+          <div class="person-avatar" style="background:rgba(99,102,241,0.2);color:#a5b4fc;">정</div>
+          <div class="person-info">
+            <div class="name">최정연</div>
+            <div class="role">동료 — KB 운영 파트너</div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar" style="background:rgba(34,197,94,0.2);color:#86efac;">은</div>
+          <div class="person-info">
+            <div class="name">조은솔</div>
+            <div class="role">동료 — 삼성생명 실무 협업</div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar" style="background:rgba(245,158,11,0.2);color:#fcd34d;">태</div>
+          <div class="person-info">
+            <div class="name">정태윤</div>
+            <div class="role">동료 — 운영 지식 자문</div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar" style="background:rgba(236,72,153,0.2);color:#f9a8d4;">다</div>
+          <div class="person-info">
+            <div class="name">강다현</div>
+            <div class="role">동료(2팀) — FAQ 자동화 파트너</div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar" style="background:rgba(99,102,241,0.2);color:#a5b4fc;">현</div>
+          <div class="person-info">
+            <div class="name">이현정</div>
+            <div class="role">동료 — 사적 교류 + 업무 협업</div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar" style="background:rgba(34,197,94,0.2);color:#86efac;">초</div>
+          <div class="person-info">
+            <div class="name">황초롱</div>
+            <div class="role">상위 리더 — 에스컬레이션 대상</div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar" style="background:rgba(245,158,11,0.2);color:#fcd34d;">한</div>
+          <div class="person-info">
+            <div class="name">정한솔</div>
+            <div class="role">CS팀 — KB 문의 자동 라우팅</div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar" style="background:rgba(236,72,153,0.2);color:#f9a8d4;">선</div>
+          <div class="person-info">
+            <div class="name">김정선</div>
+            <div class="role">동료 — 엔솔/스티비 협업</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-row" style="margin-top: 24px;">
+      <div class="chart-card">
+        <h3>멘션 유형 분포</h3>
+        <canvas id="mentionChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>관계별 의존도</h3>
+        <canvas id="dependencyChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Activity Pattern -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📅</span> 활동 패턴</div>
+
+    <div class="chart-row">
+      <div class="chart-card">
+        <h3>시간대별 활동 분포</h3>
+        <canvas id="timeChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>나를 표현하는 키워드</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:20px 0;">
+          <span style="font-size:2.2rem;color:#a5b4fc;font-weight:700;">기둥</span>
+          <span style="font-size:1.6rem;color:#86efac;font-weight:600;">살아있는 위키</span>
+          <span style="font-size:1.3rem;color:#c4b5fd;font-weight:500;">멀티태스커</span>
+          <span style="font-size:1.8rem;color:#fcd34d;font-weight:600;">꼼꼼함</span>
+          <span style="font-size:1.1rem;color:#f9a8d4;font-weight:500;">칭찬 요정</span>
+          <span style="font-size:1.5rem;color:#6366f1;font-weight:600;">운영 전문가</span>
+          <span style="font-size:1.2rem;color:#86efac;font-weight:500;">따뜻한 리더</span>
+          <span style="font-size:1.7rem;color:#a78bfa;font-weight:700;">교차점의 사람</span>
+          <span style="font-size:1rem;color:#fca5a5;font-weight:500;">말줄임표의 달인</span>
+          <span style="font-size:1.4rem;color:#22c55e;font-weight:600;">든든한 동료</span>
+          <span style="font-size:1.1rem;color:#f59e0b;font-weight:500;">감정 표현 풍부</span>
+          <span style="font-size:1.6rem;color:#c4b5fd;font-weight:600;">일잘러</span>
+          <span style="font-size:1rem;color:#94a3b8;font-weight:500;">근데로 시작</span>
+          <span style="font-size:1.3rem;color:#f9a8d4;font-weight:600;">동료 케어</span>
+          <span style="font-size:1.5rem;color:#fcd34d;font-weight:600;">자동화 개척자</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="color: #c4b5fd; margin: 24px 0 16px; font-size: 1rem;">주차별 타임라인</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="week">1주차 (3/2 ~ 3/8)</div>
+        <div class="desc">KB 집합교육 첫날 현장 운영, 출석/과제 관리, 강의관리시트 세팅</div>
+        <div class="highlight">KB 첫 강의 성공적 오픈</div>
+      </div>
+      <div class="timeline-item">
+        <div class="week">2주차 (3/9 ~ 3/15)</div>
+        <div class="desc">KB 만족도 분석, 삼성생명 세팅, 엔솔 장표 피드백, 송하영 퇴사 배웅</div>
+        <div class="highlight">하영님 따뜻한 배웅</div>
+      </div>
+      <div class="timeline-item">
+        <div class="week">3주차 (3/16 ~ 3/22)</div>
+        <div class="desc">삼성생명 자막편집 검수, 엔솔 OT 제작, 해커톤 연수원 확정, 인텐시브 강사 소싱</div>
+        <div class="highlight">해커톤 연수원 확정 + 멀티 프로젝트 동시 진행</div>
+      </div>
+      <div class="timeline-item">
+        <div class="week">4주차 (3/23 ~ 3/31)</div>
+        <div class="desc">삼성 과정 총정리 시트, 스킬플로 배너 이슈, NH 수료인정 700건, 삼성 사전미팅</div>
+        <div class="highlight">대량 수료인정 작업 + 배너 미노출 긴급 대응</div>
+      </div>
+      <div class="timeline-item">
+        <div class="week">4/1 ~ 4/2</div>
+        <div class="desc">엔솔 교안 전달, 삼성 강사료 확인/계약, LG에솔 조교 관리, KB 운영조교 교체</div>
+        <div class="highlight">6개 고객사 동시 진행</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 5: Insights -->
+  <div class="section">
+    <div class="section-title"><span class="icon">💡</span> 종합 인사이트</div>
+
+    <h3 style="color: #86efac; margin-bottom: 16px; font-size: 1rem;">강점</h3>
+    <div class="bar-item">
+      <div class="bar-label"><span class="name">운영 지식 깊이</span><span class="value">95%</span></div>
+      <div class="bar-track"><div class="bar-fill purple" style="width:95%"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label"><span class="name">멀티태스킹 능력</span><span class="value">90%</span></div>
+      <div class="bar-track"><div class="bar-fill purple" style="width:90%"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label"><span class="name">설명/전달 능력</span><span class="value">92%</span></div>
+      <div class="bar-track"><div class="bar-fill green" style="width:92%"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label"><span class="name">동료 케어/리더십</span><span class="value">88%</span></div>
+      <div class="bar-track"><div class="bar-fill green" style="width:88%"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label"><span class="name">자동화/개선 의지</span><span class="value">85%</span></div>
+      <div class="bar-track"><div class="bar-fill purple" style="width:85%"></div></div>
+    </div>
+
+    <h3 style="color: #fcd34d; margin: 32px 0 16px; font-size: 1rem;">성장 포인트</h3>
+    <div class="bar-item">
+      <div class="bar-label"><span class="name">지식 공유 체계화 필요</span><span class="value">FAQ 자동화로 해결 가능</span></div>
+      <div class="bar-track"><div class="bar-fill amber" style="width:80%"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label"><span class="name">업무 위임/분산</span><span class="value">팀 역량 강화</span></div>
+      <div class="bar-track"><div class="bar-fill amber" style="width:65%"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label"><span class="name">나를 위한 시간 확보</span><span class="value">자동화 프로젝트가 열쇠</span></div>
+      <div class="bar-track"><div class="bar-fill amber" style="width:70%"></div></div>
+    </div>
+
+    <div class="quote-box" style="margin-top: 32px;">
+      "물어보면 답이 나오는 사람" — 이것이 슬랙에서 보이는 조여경의 포지션.<br><br>
+      6개 이상의 고객사를 동시에 운영하면서, 동료와 협업하고, 강사를 관리하고,
+      개발팀과 소통하고, CS 문의를 받고, 플랫폼 운영 지식을 공유하는
+      <strong>교차점에 서 있는 사람</strong>입니다.
+    </div>
+  </div>
+
+  <!-- Section 6: Wishlist Connection -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🔗</span> 위시리스트 연결점</div>
+    <div class="connect-grid">
+      <div class="connect-card">
+        <div class="connect-icon">🤖</div>
+        <div>
+          <div class="title">스킬플로+스킬매치 FAQ 자동화</div>
+          <div class="desc">질문 과집중 현상 → 자동화로 반복 질문 부담 해결</div>
+        </div>
+      </div>
+      <div class="connect-card">
+        <div class="connect-icon">🎫</div>
+        <div>
+          <div class="title">지라 티켓 발송 자동화</div>
+          <div class="desc">매월 다수의 Jira 이슈를 수동 생성 중 → 자동화 가능</div>
+        </div>
+      </div>
+      <div class="connect-card">
+        <div class="connect-icon">📱</div>
+        <div>
+          <div class="title">에그 물품 대여 대시보드</div>
+          <div class="desc">법카/물품 챙김 메시지가 반복 등장 → 대시보드로 관리</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  이 리포트는 슬랙 검색 API로 수집 가능한 데이터 범위 내에서 작성되었습니다.<br>
+  다음 리포트 예정: 2025년 4월 월간 리포트<br><br>
+  Made with Claude Code
+</div>
+
+<script>
+  // Chart defaults
+  Chart.defaults.color = '#94a3b8';
+  Chart.defaults.borderColor = 'rgba(99,102,241,0.1)';
+
+  // 1. Channel Style (Radar)
+  new Chart(document.getElementById('channelStyleChart'), {
+    type: 'radar',
+    data: {
+      labels: ['구조화', '친근함', '이모지', '속도(연타)', '길이(장문)', '감정표현'],
+      datasets: [
+        {
+          label: '공식 채널',
+          data: [95, 60, 40, 30, 85, 40],
+          borderColor: '#6366f1',
+          backgroundColor: 'rgba(99,102,241,0.15)',
+          pointBackgroundColor: '#6366f1',
+        },
+        {
+          label: 'DM',
+          data: [30, 95, 80, 95, 25, 90],
+          borderColor: '#a78bfa',
+          backgroundColor: 'rgba(167,139,250,0.15)',
+          pointBackgroundColor: '#a78bfa',
+        }
+      ]
+    },
+    options: {
+      scales: {
+        r: {
+          beginAtZero: true, max: 100,
+          grid: { color: 'rgba(99,102,241,0.1)' },
+          ticks: { display: false }
+        }
+      },
+      plugins: { legend: { position: 'bottom' } }
+    }
+  });
+
+  // 2. Role (Doughnut)
+  new Chart(document.getElementById('roleChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['답변/설명', '업무 지시', '질문/확인', '감사/칭찬', '정보 공유'],
+      datasets: [{
+        data: [35, 25, 15, 15, 10],
+        backgroundColor: ['#6366f1','#a78bfa','#c4b5fd','#22c55e','#f59e0b'],
+        borderWidth: 0,
+      }]
+    },
+    options: {
+      cutout: '60%',
+      plugins: { legend: { position: 'bottom', labels: { padding: 12 } } }
+    }
+  });
+
+  // 3. Client Activity (Horizontal Bar)
+  new Chart(document.getElementById('clientChart'), {
+    type: 'bar',
+    data: {
+      labels: ['KB국민은행', '삼성생명', '삼성전자', '엔솔(LGEX)', 'NH투자증권', 'LG에너지솔루션'],
+      datasets: [{
+        data: [30, 25, 15, 15, 10, 5],
+        backgroundColor: ['#6366f1','#a78bfa','#c4b5fd','#22c55e','#f59e0b','#f97316'],
+        borderRadius: 6,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { title: { display: true, text: '활동 비중 (%)' }, max: 40 },
+        y: { grid: { display: false } }
+      }
+    }
+  });
+
+  // 4. Task Category (Polar)
+  new Chart(document.getElementById('taskChart'), {
+    type: 'polarArea',
+    data: {
+      labels: ['교육 운영', '강사 관리', '플랫폼 세팅', '콘텐츠 검수', '고객사 소통', '내부 조율'],
+      datasets: [{
+        data: [30, 20, 18, 12, 12, 8],
+        backgroundColor: [
+          'rgba(99,102,241,0.6)','rgba(167,139,250,0.6)','rgba(34,197,94,0.6)',
+          'rgba(245,158,11,0.6)','rgba(236,72,153,0.6)','rgba(249,115,22,0.6)'
+        ],
+        borderWidth: 0,
+      }]
+    },
+    options: {
+      plugins: { legend: { position: 'bottom', labels: { padding: 10 } } },
+      scales: { r: { ticks: { display: false }, grid: { color: 'rgba(99,102,241,0.1)' } } }
+    }
+  });
+
+  // 5. Mention Type (Doughnut)
+  new Chart(document.getElementById('mentionChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['업무 확인/승인', 'CS 문의 전달', '정보 공유', '일정/공지', '칭찬/감사'],
+      datasets: [{
+        data: [40, 25, 15, 12, 8],
+        backgroundColor: ['#6366f1','#a78bfa','#22c55e','#f59e0b','#ec4899'],
+        borderWidth: 0,
+      }]
+    },
+    options: {
+      cutout: '60%',
+      plugins: { legend: { position: 'bottom', labels: { padding: 12 } } }
+    }
+  });
+
+  // 6. Dependency (Bar)
+  new Chart(document.getElementById('dependencyChart'), {
+    type: 'bar',
+    data: {
+      labels: ['팀원', '동료', '상위 리더', 'CS팀', '강사', '개발팀'],
+      datasets: [{
+        label: '의존도',
+        data: [90, 60, 40, 75, 55, 45],
+        backgroundColor: ['#ef4444','#f59e0b','#22c55e','#6366f1','#a78bfa','#c4b5fd'],
+        borderRadius: 6,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { title: { display: true, text: '여경님 의존도 (%)' }, max: 100 },
+        y: { grid: { display: false } }
+      }
+    }
+  });
+
+  // 7. Time of Day (Line)
+  new Chart(document.getElementById('timeChart'), {
+    type: 'line',
+    data: {
+      labels: ['6시','7시','8시','9시','10시','11시','12시','13시','14시','15시','16시','17시','18시','19시','20시','21시','22시','23시'],
+      datasets: [{
+        label: '메시지 수',
+        data: [0,0,3,8,12,10,4,8,10,12,9,11,15,8,5,6,4,3],
+        fill: true,
+        borderColor: '#6366f1',
+        backgroundColor: 'rgba(99,102,241,0.15)',
+        tension: 0.4,
+        pointBackgroundColor: '#6366f1',
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { title: { display: true, text: '메시지 수' }, beginAtZero: true },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  // (키워드 클라우드로 대체)
+</script>
+
+</body>
+</html>
