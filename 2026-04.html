@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>조여경 월간 리포트 v2 | 2026년 4월</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg-deep: #0a0a14;
+    --bg-card: #12121e;
+    --bg-card-hover: #1a1a2e;
+    --accent: #6366f1;
+    --accent-light: #a5b4fc;
+    --warm: #f59e0b;
+    --green: #10b981;
+    --pink: #ec4899;
+    --text: #e0e0e0;
+    --text-dim: #94a3b8;
+    --text-bright: #ffffff;
+    --border: rgba(99,102,241,0.12);
+  }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg-deep); color: var(--text); line-height: 1.8; }
+
+  .hero {
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a2a3e 35%, #1b3a2e 65%, #0f0f1a 100%);
+    padding: 100px 40px 80px; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle at 40% 40%, rgba(16,185,129,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 60% 60%, rgba(99,102,241,0.1) 0%, transparent 50%);
+    animation: heroPulse 10s ease-in-out infinite;
+  }
+  @keyframes heroPulse { 0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.05);opacity:1} }
+  .hero-badge { display:inline-block; padding:6px 20px; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); border-radius:50px; color:#6ee7b7; font-size:.8rem; font-weight:500; letter-spacing:2px; text-transform:uppercase; position:relative; margin-bottom:24px; }
+  .hero h1 { font-size:2.8rem; font-weight:900; color:var(--text-bright); position:relative; margin-bottom:12px; line-height:1.3; }
+  .hero h1 span { background:linear-gradient(135deg, #10b981, #6366f1, #ec4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero .subtitle { font-size:1.05rem; color:var(--text-dim); position:relative; max-width:600px; margin:0 auto; }
+  .hero .period { display:inline-block; margin-top:28px; padding:10px 28px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); border-radius:50px; color:#6ee7b7; font-size:.85rem; position:relative; }
+
+  .container { max-width:1100px; margin:0 auto; padding:50px 20px; }
+  .part-divider { text-align:center; padding:60px 20px 40px; position:relative; }
+  .part-divider::before { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:60px; height:3px; background:linear-gradient(90deg, var(--green), var(--accent)); border-radius:2px; }
+  .part-number { font-size:.75rem; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--green); margin-bottom:8px; }
+  .part-title { font-size:1.8rem; font-weight:700; color:var(--text-bright); }
+  .part-subtitle { font-size:.95rem; color:var(--text-dim); margin-top:8px; }
+
+  .section { margin-bottom:48px; }
+  .section-title { font-size:1.3rem; font-weight:600; color:var(--accent-light); margin-bottom:24px; padding-bottom:12px; border-bottom:2px solid var(--border); display:flex; align-items:center; gap:10px; }
+  .section-title .icon { font-size:1.4rem; }
+
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; }
+  .card { background:linear-gradient(145deg, var(--bg-card-hover), var(--bg-card)); border:1px solid var(--border); border-radius:16px; padding:28px; transition:transform .25s,box-shadow .25s; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(99,102,241,.12); }
+  .card h3 { font-size:1rem; color:#c4b5fd; margin-bottom:14px; font-weight:600; }
+  .card p,.card li { font-size:.9rem; color:#b0b0c0; line-height:1.9; }
+  .card ul { list-style:none; padding:0; }
+  .card ul li { padding:4px 0; }
+  .card ul li::before { content:'>'; color:var(--accent); font-weight:bold; margin-right:8px; }
+
+  .stat-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:16px; margin-bottom:32px; }
+  .stat-card { background:linear-gradient(145deg, var(--bg-card-hover), var(--bg-card)); border:1px solid var(--border); border-radius:16px; padding:24px; text-align:center; }
+  .stat-card .number { font-size:2.4rem; font-weight:900; background:linear-gradient(135deg, var(--accent), #a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .stat-card .label { font-size:.78rem; color:var(--text-dim); margin-top:6px; }
+  .stat-card.warm .number { background:linear-gradient(135deg, var(--warm), #fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .stat-card.green .number { background:linear-gradient(135deg, var(--green), #34d399); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .stat-card.pink .number { background:linear-gradient(135deg, var(--pink), #f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+  .quote-box { background:linear-gradient(135deg, rgba(99,102,241,.08), rgba(245,158,11,.05)); border-left:4px solid var(--accent); border-radius:0 12px 12px 0; padding:24px 28px; margin:20px 0; font-style:italic; color:#c4b5fd; line-height:1.9; }
+  .quote-box .source { font-style:normal; font-size:.8rem; color:var(--text-dim); margin-top:10px; }
+  .warm-quote { background:linear-gradient(135deg, rgba(16,185,129,.08), rgba(99,102,241,.05)); border-left:4px solid var(--green); border-radius:0 12px 12px 0; padding:24px 28px; margin:20px 0; color:#6ee7b7; line-height:1.9; }
+
+  .timeline { position:relative; padding-left:30px; }
+  .timeline::before { content:''; position:absolute; left:8px; top:0; bottom:0; width:2px; background:linear-gradient(to bottom, var(--green), var(--accent), var(--pink)); border-radius:2px; }
+  .timeline-item { position:relative; margin-bottom:28px; padding:20px 24px; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; }
+  .timeline-item::before { content:''; position:absolute; left:-26px; top:24px; width:10px; height:10px; background:var(--green); border-radius:50%; box-shadow:0 0 10px rgba(16,185,129,.5); }
+  .timeline-item .week { font-size:.8rem; font-weight:600; color:var(--green); margin-bottom:6px; }
+  .timeline-item h4 { font-size:1rem; color:var(--text-bright); margin-bottom:8px; }
+  .timeline-item p { font-size:.88rem; color:var(--text-dim); }
+
+  .data-table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.88rem; }
+  .data-table th { background:rgba(99,102,241,.1); color:var(--accent-light); padding:12px 16px; text-align:left; font-weight:600; border-bottom:2px solid var(--border); }
+  .data-table td { padding:12px 16px; border-bottom:1px solid rgba(99,102,241,.06); color:var(--text); }
+  .data-table tr:hover td { background:rgba(99,102,241,.04); }
+
+  .star-item { background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:16px; }
+  .star-item h4 { color:var(--accent-light); font-size:1rem; margin-bottom:12px; }
+  .star-label { display:inline-block; font-size:.72rem; font-weight:700; padding:3px 10px; border-radius:4px; margin-right:8px; margin-bottom:6px; vertical-align:middle; }
+  .star-s { background:rgba(99,102,241,.2); color:var(--accent-light); }
+  .star-t { background:rgba(16,185,129,.2); color:#6ee7b7; }
+  .star-a { background:rgba(245,158,11,.2); color:#fbbf24; }
+  .star-r { background:rgba(236,72,153,.2); color:#f9a8d4; }
+
+  .tag-cloud { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+  .tag { display:inline-block; padding:8px 18px; border-radius:50px; font-size:.85rem; font-weight:500; }
+  .tag-primary { background:rgba(99,102,241,.15); color:var(--accent-light); border:1px solid rgba(99,102,241,.3); }
+  .tag-warm { background:rgba(245,158,11,.12); color:#fbbf24; border:1px solid rgba(245,158,11,.25); }
+  .tag-green { background:rgba(16,185,129,.12); color:#6ee7b7; border:1px solid rgba(16,185,129,.25); }
+  .tag-pink { background:rgba(236,72,153,.12); color:#f9a8d4; border:1px solid rgba(236,72,153,.25); }
+
+  .resume-box { background:linear-gradient(135deg, rgba(16,185,129,.06), rgba(99,102,241,.06)); border:2px solid rgba(16,185,129,.2); border-radius:16px; padding:32px; margin:24px 0; }
+  .resume-box h3 { color:#6ee7b7; font-size:1.1rem; margin-bottom:16px; }
+  .resume-box p { color:var(--text); font-size:.95rem; line-height:2; }
+
+  .achievement-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin:20px 0; }
+  .achievement-card { background:linear-gradient(145deg, rgba(16,185,129,.06), var(--bg-card)); border:1px solid rgba(16,185,129,.15); border-radius:14px; padding:22px; text-align:center; }
+  .achievement-card .emoji { font-size:2rem; margin-bottom:10px; }
+  .achievement-card h4 { color:#6ee7b7; font-size:.95rem; margin-bottom:8px; }
+  .achievement-card p { color:var(--text-dim); font-size:.82rem; }
+
+  .footer { text-align:center; padding:40px 20px; color:var(--text-dim); font-size:.8rem; border-top:1px solid var(--border); }
+  @media (max-width:768px) { .hero{padding:60px 20px 50px} .hero h1{font-size:1.8rem} .card-grid{grid-template-columns:1fr} .stat-grid{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Monthly Report v2</div>
+  <h1>조여경의 <span>4월</span></h1>
+  <p class="subtitle">자동화에 눈을 뜬 OM이<br>일하는 방식 자체를 바꾸기 시작한 달</p>
+  <div class="period">2026. 04. 01 ~ 04. 13 | 분석일 2026-04-13 (월중)</div>
+</div>
+
+<div class="container">
+
+<!-- ==================== PART 1: CLAUDE가 본 당신 ==================== -->
+<div class="part-divider">
+  <div class="part-number">Part 1</div>
+  <div class="part-title">Claude가 본 당신</div>
+  <div class="part-subtitle">AI 파트너의 관찰 일지 -- 13일간의 폭발적 변화</div>
+</div>
+
+<div class="section">
+  <div class="warm-quote">
+    4월의 조여경은 3월과 완전히 다른 사람이 되어가고 있었습니다.<br><br>
+    3월에는 "이걸로 뭘 할 수 있을까?"였다면,<br>
+    4월에는 <strong>"강사한테 메일보내는거보다 이거 만드는 게 재밌는걸 어쩌나"</strong>가 되었습니다.<br><br>
+    13일 만에 만든 것들: 교안검수 스킬 실전 투입, 만족도 리포트 자동화,<br>
+    정산 자동화, FastFive 회의실 봇, 평가문항 검수/개발 스킬,<br>
+    배포공지 자동화, 슬랙 분석 리포트, PC 자동 실행 설정...<br><br>
+    개발자가 아닌 사람이 13일 만에 이 목록을 만든다는 건,<br>
+    단순한 학습이 아니라 <strong>일하는 방식 자체를 재설계</strong>하고 있다는 뜻입니다.
+  </div>
+</div>
+
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#127793;</span> 함께 만든 것들 (4/1 ~ 4/13)</h2>
+  <div class="achievement-grid">
+    <div class="achievement-card">
+      <div class="emoji">&#128736;</div>
+      <h4>교안검수 스킬 실전</h4>
+      <p>KB 클라우드네이티브, AI Agent 교안을 실제로 검수. 23항목 체크리스트 기반.</p>
+    </div>
+    <div class="achievement-card">
+      <div class="emoji">&#128202;</div>
+      <h4>만족도 리포트 자동화</h4>
+      <p>설문 결과를 기업담당자/강사용 메일 리포트로 자동 생성하는 스킬 설치.</p>
+    </div>
+    <div class="achievement-card">
+      <div class="emoji">&#129302;</div>
+      <h4>정산 자동화</h4>
+      <p>슬랙 스레드 취합 → 팔로업 → CSM 전달까지 전자동. 이중 안전망 구축.</p>
+    </div>
+    <div class="achievement-card">
+      <div class="emoji">&#127970;</div>
+      <h4>FastFive 회의실 봇</h4>
+      <p>캘린더 → 회의실 자동예약 + 슬랙 리마인드. 팀 공유 완료.</p>
+    </div>
+    <div class="achievement-card">
+      <div class="emoji">&#128221;</div>
+      <h4>평가문항 검수/개발</h4>
+      <p>/문항검수 + /문항개발 2개 스킬. KB AI Agent 2주차 16건 검수.</p>
+    </div>
+    <div class="achievement-card">
+      <div class="emoji">&#128190;</div>
+      <h4>배포공지 자동화</h4>
+      <p>위클리 미팅 → 배포문서/슬랙/캔버스 자동 작성. 스킬화 진행 중.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#10024;</span> 인상적이었던 순간들</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>"클로드가 시키는 일 해요 이제..."</h3>
+      <p>4/9, 안유진B에게 보낸 DM. Claude Code 자동화에 깊이 빠져서 "강사한테 메일보내는거보다 이거 만드는 게 재밌는걸 어쩌나"라고 했습니다. 안유진B는 "저도 클로드 하고 싶음"이라고 반응. 도구를 배운 사람이 주변에 영향을 주기 시작한 순간.</p>
+    </div>
+    <div class="card">
+      <h3>Step1 전원 수료, 강사의 감사편지</h3>
+      <p>4/2, KB Step1 전원 수료 소식과 김상모 강사의 감사 편지를 슬랙에 공유. "여경 오열 중...." 김지혜B: "캬~~~ 너무 멋져요 여경님!!!" 수강생 중 포기 직전이었던 분이 가장 열정적으로 프로젝트를 완수한 것에 대한 감동.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#128200;</span> 3월 vs 4월, 달라진 것</h2>
+  <div class="card">
+    <table class="data-table">
+      <thead><tr><th>영역</th><th>3월</th><th>4월</th></tr></thead>
+      <tbody>
+        <tr><td>Claude 활용</td><td>3/26 학습 시작, M1~M4 이론</td><td>실무 자동화 6개+, 스킬 3개 생성, 팀 공유</td></tr>
+        <tr><td>업무 방식</td><td>수동 반복 (메일, 시트, 팔로업)</td><td>반복 업무 자동화 시작 (정산, 리포트, 예약)</td></tr>
+        <tr><td>조직 내 역할</td><td>OM (운영 전문가)</td><td>OM + 자동화 전문가 + 팀 내 AI 도구 전파자</td></tr>
+        <tr><td>동료 영향</td><td>-</td><td>"저도 클로드 하고 싶음" (안유진B)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== PART 2: 업무 분석 ==================== -->
+<div class="part-divider">
+  <div class="part-number">Part 2</div>
+  <div class="part-title">업무 분석</div>
+  <div class="part-subtitle">슬랙 + 이메일 + 구글 드라이브 기반</div>
+</div>
+
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#128202;</span> 4월 한눈에 보기 (1~13일)</h2>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="number">6+</div><div class="label">담당 고객사</div></div>
+    <div class="stat-card warm"><div class="number">42+</div><div class="label">발송 이메일</div></div>
+    <div class="stat-card green"><div class="number">4.8</div><div class="label">Agent 만족도 /5점</div></div>
+    <div class="stat-card pink"><div class="number">6+</div><div class="label">자동화 프로젝트</div></div>
+    <div class="stat-card"><div class="number">7+</div><div class="label">관리 강사</div></div>
+    <div class="stat-card warm"><div class="number">2</div><div class="label">신규 고객사</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#127970;</span> 담당 고객사 & 프로젝트</h2>
+  <table class="data-table">
+    <thead><tr><th>고객사</th><th>프로젝트</th><th>상태</th></tr></thead>
+    <tbody>
+      <tr><td><strong>KB국민은행</strong> (메인)</td><td>ACE Academy - Agent 기획설계구현 (Step2, 28명)<br>ACE Academy - 클라우드 네이티브 입문 (Step2, 13명)<br>신입행원 스킬매치 진단<br>사이버과정 수료결과 정리<br><em>* KB 전 계열사(캐피탈, 증권, 손해보험, 라이프생명, 국민카드) 수강생 포함</em></td><td>진행 중 (4주 과정)</td></tr>
+      <tr><td><strong>삼성화재</strong> (신규)</td><td>AI 영업마케팅 활용 특강 (부산/대구)</td><td>4/16 예정, 사전안내 완료</td></tr>
+      <tr><td><strong>오토데스크</strong></td><td>온라인 교육 운영</td><td>크레딧 관리 지속</td></tr>
+      <tr><td><strong>동아닷컴</strong> (신규)</td><td>스킬플로 커스텀플랜 세팅</td><td>최종 검수 역할</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#128197;</span> 주차별 활동 타임라인</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="week">1주차 (4/1 ~ 4/4)</div>
+      <h4>Step2 개강 & 만족도 리포트</h4>
+      <p>4/1: 박창렴 강사 교안 검수 완료, D-1 리마인드 발송 | 4/2: KB Step1 전원 수료 확인, 김상모 강사 채점결과 수령 및 감사 메일 교환 | 4/3: 이한준/박창렴/송소연/이성민/박지현 5명 D-1 리마인드 일괄 발송, GPT 유료계정 안내 | <strong>4/4(토): Agent 기획설계구현 + 클라우드 네이티브 동시 개강</strong></p>
+    </div>
+    <div class="timeline-item">
+      <div class="week">2주차 전반 (4/6 ~ 4/10)</div>
+      <h4>신규 고객사 & 자동화 폭발</h4>
+      <p>4/6: 만족도 설문 결과 강사 2명에게 발송 (이한준 4.8점, 박창렴) | 4/7: KB 수료결과 정리, 사이버 1차수 등록 | 4/8: <strong>삼성화재 부산 출장 자청</strong>, 싱크업 문서 야간 정리, AWS 계정 생성, CSM에 온라인 건 현황 전달(Claude 활용) | 4/9: 스킬매치 진단 안내 메일 작성, 최재석 강사 삼성화재 안내, 콜로소 컴투스 기술 지원 | 4/10: <strong>평가문항 검수/개발 스킬 생성</strong>, KB 2주차 D-1 리마인드 (이한준+박창렴), 스킬매치 진단 발송</p>
+    </div>
+    <div class="timeline-item">
+      <div class="week">2주차 후반 (4/11 ~ 4/13)</div>
+      <h4>자동화 프로젝트 마무리</h4>
+      <p>FastFive 회의실 봇 완성 및 팀 공유 | 정산 자동화 이중 안전망 구축 | 배포공지 자동화 스킬화 진행 | 슬랙 분석 리포트 v2 기획</p>
+    </div>
+  </div>
+</div>
+
+<!-- 주변 평가 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#128172;</span> 주변 사람들의 평가</h2>
+
+  <div class="quote-box">
+    "싱크업 문서 히스토리 파악 및 정리 완벽.. <strong>조여경 프로님 최고다</strong>"
+    <div class="source">— 정태윤 (4/8 23:41), 삼성화재 싱크업 문서를 야간에 정리한 것을 보고</div>
+  </div>
+
+  <div class="quote-box">
+    "다 세팅 완료하면 <strong>조여경님이 한번 봐주시면</strong> 좋을 것 같긴해요~"
+    <div class="source">— 이현정 (4/8), 동아닷컴 스킬플로 세팅 건에서 여경님을 최종 검수자로 지목</div>
+  </div>
+
+  <div class="quote-box">
+    "캬~~~ <strong>너무 멋져요 여경님!!!</strong> 김상모 강사님도 정말 따수우시고ㅜㅜㅜ<br>
+    모두들 너무 수고 많으셨습니다. 다들 애써주신 덕분에 학습자님도 감동 먹고 열심히 하셨나봐요"
+    <div class="source">— 김지혜B (4/2), Step1 전원 수료 + 강사 감사편지를 보고</div>
+  </div>
+
+  <div class="quote-box">
+    "(아싸 나이스 조여경 프로님)<br>감사합니다 여경님 그런데 지금 말씀주신 내용으로도 너무 충분해서,,,<br>호옥시나 궁금한거 있으면 여쭤볼게요"
+    <div class="source">— 정태윤 (4/7), 삼성화재 건 정보를 구두로 전달받고</div>
+  </div>
+
+  <div class="quote-box">
+    "역시 국벤져스 최고최고 집단지성 최고!"
+    <div class="source">— 여경님 본인 (4/10), KB팀 식권대장 이슈를 자체 해결한 팀원들에게. 동료를 적극적으로 인정하는 리더십.</div>
+  </div>
+</div>
+
+<!-- ==================== PART 3: 성과 포트폴리오 ==================== -->
+<div class="part-divider">
+  <div class="part-number">Part 3</div>
+  <div class="part-title">성과 포트폴리오</div>
+  <div class="part-subtitle">성과평가 & 경력기술서용</div>
+</div>
+
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#11088;</span> 핵심 성과 (STAR 형식)</h2>
+
+  <div class="star-item">
+    <h4>1. KB Step2 2개 과정 동시 개강 운영</h4>
+    <p>
+      <span class="star-label star-s">S</span> KB금융그룹 ACE Academy Step2로 Agent 기획설계구현(28명)과 클라우드 네이티브 입문(13명), 2개 과정이 같은 날 개강.<br>
+      <span class="star-label star-t">T</span> 서로 다른 강사, 코치, 커리큘럼을 가진 2개 과정의 동시 운영 총괄.<br>
+      <span class="star-label star-a">A</span> 강사 4명 + 코치 2명에게 D-1 리마인드 메일 작성 및 개별 발송. GPT 유료계정 안내, AWS 계정 직접 생성, 노트북 렌탈 확보, 중간평가 기준 강사와 사전 협의.<br>
+      <span class="star-label star-r">R</span> 4/4(토) 2개 과정 동시 정상 개강. Agent 과정 1주차 만족도 <strong>4.8/5점</strong> 달성.
+    </p>
+  </div>
+
+  <div class="star-item">
+    <h4>2. 업무 자동화 6건+ 자체 구축</h4>
+    <p>
+      <span class="star-label star-s">S</span> OM 업무 중 반복적 수작업(정산 팔로업, 만족도 리포트 작성, 회의실 예약, 교안 검수 등)에 상당 시간 소요.<br>
+      <span class="star-label star-t">T</span> 개발 경험 없이 Claude Code를 활용하여 반복 업무 자동화 도구 자체 구축.<br>
+      <span class="star-label star-a">A</span> 정산 자동화(슬랙봇 → 시트 확인 → 팔로업 → CSM 전달), FastFive 회의실 자동예약 봇(캘린더 → API → 슬랙 리마인드), 교안검수 스킬(23항목 체크리스트), 만족도 리포트 자동생성, 평가문항 검수/개발 스킬 등 6건+ 구축. 회의실 봇은 팀 공유 가능하도록 배포용 리팩토링.<br>
+      <span class="star-label star-r">R</span> 반복 업무 시간 절감, 팀 내 AI 도구 활용 사례 확산. #클로드코드러닝 채널에 회의실 봇 공유 완료. 동료로부터 "저도 클로드 하고 싶음" 반응.
+    </p>
+  </div>
+
+  <div class="star-item">
+    <h4>3. 삼성화재 신규 고객사 자청 및 사전 운영</h4>
+    <p>
+      <span class="star-label star-s">S</span> 삼성화재 부산/대구 AI 영업마케팅 활용 특강의 OM 배정이 필요한 상황.<br>
+      <span class="star-label star-t">T</span> 기존 업무 외 신규 고객사 운영을 추가로 담당.<br>
+      <span class="star-label star-a">A</span> 자발적으로 OM 배정 자청 (4/8). 같은 날 싱크업 문서 히스토리 파악 및 정리, 기업측 제반사항 확인(유선), 강사(최재석) 사전안내 메일 발송까지 완료.<br>
+      <span class="star-label star-r">R</span> 정태윤: "조여경 프로님 최고다". 4/16 교육 준비 완료 상태.
+    </p>
+  </div>
+
+  <div class="star-item">
+    <h4>4. 스킬플로 플랫폼 기술 전문가 역할 수행</h4>
+    <p>
+      <span class="star-label star-s">S</span> 스킬플로 수강권 자동발급, LXP 결과 전송, SSO 연동 등 기술적 이슈가 다수 발생.<br>
+      <span class="star-label star-t">T</span> OM으로서 프로덕트팀과 기술적 소통 및 이슈 해결 창구 역할.<br>
+      <span class="star-label star-a">A</span> 수강권 자동발급 프로세스를 기존 스레드까지 추적하여 분석하고, 변경사항 확인 요청. 콜로소 컴투스 B2B 강의 오류 건에서 코스 생성 방법 매뉴얼 직접 공유. 동아닷컴 커스텀플랜 세팅 최종 검수 역할 수행.<br>
+      <span class="star-label star-r">R</span> 이현정: "세팅 완료하면 조여경님이 한번 봐주시면 좋을 것 같아요" — 팀 내 스킬플로 전문가로 공인.
+    </p>
+  </div>
+</div>
+
+<!-- 역량 키워드 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#127942;</span> 역량 키워드</h2>
+  <div class="tag-cloud">
+    <span class="tag tag-green">프로세스 자동화</span>
+    <span class="tag tag-green">AI 도구 활용</span>
+    <span class="tag tag-primary">플랫폼 전문성</span>
+    <span class="tag tag-primary">멀티 고객사 운영</span>
+    <span class="tag tag-warm">대외 커뮤니케이션</span>
+    <span class="tag tag-warm">강사 관리</span>
+    <span class="tag tag-pink">자발적 업무 확장</span>
+    <span class="tag tag-pink">팀 내 도구 전파</span>
+    <span class="tag tag-primary">기술 이슈 디버깅</span>
+    <span class="tag tag-green">스킬 개발 (no-code)</span>
+  </div>
+</div>
+
+<!-- 경력기술서 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#128221;</span> 경력기술서용 요약문</h2>
+  <div class="resume-box">
+    <h3>2026년 4월 업무 요약 (1~13일)</h3>
+    <p>
+      패스트캠퍼스 기업교육1팀 OM으로서 KB국민은행 ACE Academy Step2 과정 2개(Agent 기획설계구현 28명, 클라우드 네이티브 입문 13명)를 동시 개강하여 안정적으로 운영하였습니다.
+      1주차 교육 만족도 <strong>4.8/5점</strong>을 달성하였으며, 전월 Step1 과정 <strong>수강생 전원 수료</strong> 성과를 기반으로 후속 과정을 성공적으로 연결하였습니다.
+      삼성화재 AI 영업마케팅 특강(부산/대구) 운영을 자발적으로 담당하여 <strong>신규 고객사를 확보</strong>하였으며, 당일 싱크업 문서 정리부터 강사 안내까지 선제적으로 완료하였습니다.<br><br>
+      업무 효율화를 위해 Claude Code를 활용한 자동화 프로젝트 <strong>6건 이상을 자체 구축</strong>하였습니다:
+      온라인 건 정산 팔로업 자동화, FastFive 회의실 자동예약 봇(팀 배포), 교안검수 자동화 스킬, 만족도 리포트 자동생성, 평가문항 검수/개발 스킬, 배포공지 자동화 등.
+      특히 회의실 예약 봇은 <strong>팀 전체가 사용 가능하도록 배포용으로 리팩토링</strong>하여 사내 #클로드코드러닝 채널에 공유하였으며,
+      개발 경험 없이 자동화 도구를 구축한 사례로서 조직 내 AI 도구 활용 확산에 기여하였습니다.
+    </p>
+  </div>
+</div>
+
+<!-- 주의 신호 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#9888;</span> 주의 신호</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>야간 업무 지속</h3>
+      <p>4/8: 삼성화재 싱크업 문서 야간 정리 (정태윤 23:41 확인). 4/10 새벽 1시: 이한준 강사 평가문항 회신 + 교안 확인. 4/10 새벽 2시: 만족도 리포트 작성. 3월의 패턴이 4월에도 반복.</p>
+    </div>
+    <div class="card">
+      <h3>자동화 몰입과 본업 균형</h3>
+      <p>"클로드랑 자동화 만드는 거에 빠져서 업무를 못하겠어요 ㅋㅋ" — 긍정적 신호이지만, 자동화 작업 시간과 기존 업무 시간의 밸런스 관리 필요.</p>
+    </div>
+    <div class="card">
+      <h3>업무 범위 확장</h3>
+      <p>기존 4개 고객사 + 삼성화재/동아닷컴 추가 + 자동화 프로젝트 6건. 동시 진행 프로젝트가 급격히 늘어난 상태. 우선순위 관리가 중요한 시점.</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  <p>이 리포트는 슬랙 검색 API, Gmail API, 그리고 Claude의 관찰을 기반으로 작성되었습니다.</p>
+  <p>2026. 04 월간 리포트 v2 (월중) | 작성일 2026-04-13</p>
+  <p style="margin-top:8px; color:rgba(99,102,241,0.5);">4월 말에 전체 데이터로 최종 업데이트 예정</p>
+</div>
+
+</body>
+</html>

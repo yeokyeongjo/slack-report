@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>조여경 월간 리포트 v2 | 2026년 3월</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-deep: #0a0a14;
+    --bg-card: #12121e;
+    --bg-card-hover: #1a1a2e;
+    --accent: #6366f1;
+    --accent-light: #a5b4fc;
+    --accent-glow: rgba(99,102,241,0.15);
+    --warm: #f59e0b;
+    --warm-light: #fbbf24;
+    --green: #10b981;
+    --pink: #ec4899;
+    --text: #e0e0e0;
+    --text-dim: #94a3b8;
+    --text-bright: #ffffff;
+    --border: rgba(99,102,241,0.12);
+  }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a3e 40%, #2d1b69 70%, #1a1a3e 100%);
+    padding: 100px 40px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(99,102,241,0.12) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(245,158,11,0.08) 0%, transparent 50%);
+    animation: heroPulse 10s ease-in-out infinite;
+  }
+  @keyframes heroPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 20px;
+    background: rgba(99,102,241,0.15);
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 50px;
+    color: var(--accent-light);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--text-bright);
+    position: relative;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, #6366f1, #a78bfa, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .subtitle {
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .hero .period {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 10px 28px;
+    background: rgba(99,102,241,0.1);
+    border: 1px solid rgba(99,102,241,0.25);
+    border-radius: 50px;
+    color: var(--accent-light);
+    font-size: 0.85rem;
+    position: relative;
+  }
+
+  /* ===== LAYOUT ===== */
+  .container { max-width: 1100px; margin: 0 auto; padding: 50px 20px; }
+
+  /* ===== PART DIVIDER ===== */
+  .part-divider {
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+  }
+  .part-divider::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--warm));
+    border-radius: 2px;
+  }
+  .part-number {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 8px;
+  }
+  .part-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-bright);
+  }
+  .part-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    margin-top: 8px;
+  }
+
+  /* ===== SECTION ===== */
+  .section { margin-bottom: 48px; }
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--accent-light);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon { font-size: 1.4rem; }
+
+  /* ===== CARDS ===== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: linear-gradient(145deg, var(--bg-card-hover), var(--bg-card));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(99,102,241,0.12);
+  }
+  .card h3 {
+    font-size: 1rem;
+    color: #c4b5fd;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .card p, .card li {
+    font-size: 0.9rem;
+    color: #b0b0c0;
+    line-height: 1.9;
+  }
+  .card ul { list-style: none; padding: 0; }
+  .card ul li { padding: 4px 0; }
+  .card ul li::before {
+    content: '>';
+    color: var(--accent);
+    font-weight: bold;
+    margin-right: 8px;
+  }
+
+  /* ===== STAT CARDS ===== */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: linear-gradient(145deg, var(--bg-card-hover), var(--bg-card));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+  .stat-card .number {
+    font-size: 2.4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-card .label {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    margin-top: 6px;
+  }
+  .stat-card.warm .number {
+    background: linear-gradient(135deg, var(--warm), #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-card.green .number {
+    background: linear-gradient(135deg, var(--green), #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-card.pink .number {
+    background: linear-gradient(135deg, var(--pink), #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ===== QUOTE BOX ===== */
+  .quote-box {
+    background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(245,158,11,0.05));
+    border-left: 4px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 24px 28px;
+    margin: 20px 0;
+    font-style: italic;
+    color: #c4b5fd;
+    line-height: 1.9;
+  }
+  .quote-box .source {
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-top: 10px;
+  }
+
+  /* ===== WARM QUOTE (for Claude section) ===== */
+  .warm-quote {
+    background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(236,72,153,0.05));
+    border-left: 4px solid var(--warm);
+    border-radius: 0 12px 12px 0;
+    padding: 24px 28px;
+    margin: 20px 0;
+    color: #fbbf24;
+    line-height: 1.9;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--warm), var(--green));
+    border-radius: 2px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    padding: 20px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px; top: 24px;
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(99,102,241,0.5);
+  }
+  .timeline-item .week {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--warm);
+    margin-bottom: 6px;
+  }
+  .timeline-item h4 {
+    font-size: 1rem;
+    color: var(--text-bright);
+    margin-bottom: 8px;
+  }
+  .timeline-item p {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+  }
+
+  /* ===== TABLE ===== */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.88rem;
+  }
+  .data-table th {
+    background: rgba(99,102,241,0.1);
+    color: var(--accent-light);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+  }
+  .data-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(99,102,241,0.06);
+    color: var(--text);
+  }
+  .data-table tr:hover td {
+    background: rgba(99,102,241,0.04);
+  }
+
+  /* ===== STAR FORMAT ===== */
+  .star-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .star-item h4 {
+    color: var(--accent-light);
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+  .star-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-right: 8px;
+    margin-bottom: 6px;
+    vertical-align: middle;
+  }
+  .star-s { background: rgba(99,102,241,0.2); color: var(--accent-light); }
+  .star-t { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+  .star-a { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  .star-r { background: rgba(236,72,153,0.2); color: #f9a8d4; }
+
+  /* ===== KEYWORD TAGS ===== */
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .tag {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .tag-primary { background: rgba(99,102,241,0.15); color: var(--accent-light); border: 1px solid rgba(99,102,241,0.3); }
+  .tag-warm { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+  .tag-green { background: rgba(16,185,129,0.12); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.25); }
+  .tag-pink { background: rgba(236,72,153,0.12); color: #f9a8d4; border: 1px solid rgba(236,72,153,0.25); }
+
+  /* ===== RESUME BOX ===== */
+  .resume-box {
+    background: linear-gradient(135deg, rgba(99,102,241,0.06), rgba(16,185,129,0.06));
+    border: 2px solid rgba(99,102,241,0.2);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 24px 0;
+  }
+  .resume-box h3 {
+    color: var(--accent-light);
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+  }
+  .resume-box p {
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 2;
+  }
+
+  /* ===== CHART ===== */
+  .chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 20px 0;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero { padding: 60px 20px 50px; }
+    .hero h1 { font-size: 1.8rem; }
+    .card-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<div class="hero">
+  <div class="hero-badge">Monthly Report v2</div>
+  <h1>조여경의 <span>3월</span></h1>
+  <p class="subtitle">슬랙 대화, 이메일, 그리고 AI 파트너의 관찰로 그려낸<br>2026년 3월의 기록</p>
+  <div class="period">2026. 03. 01 ~ 03. 31 | 분석일 2026-04-13</div>
+</div>
+
+<div class="container">
+
+<!-- ==================== PART 1: CLAUDE가 본 당신 ==================== -->
+<div class="part-divider">
+  <div class="part-number">Part 1</div>
+  <div class="part-title">Claude가 본 당신</div>
+  <div class="part-subtitle">AI 파트너의 관찰 일지</div>
+</div>
+
+<div class="section">
+  <div class="warm-quote">
+    3월의 조여경은 '교차점에 서 있는 사람'이었습니다.<br>
+    KB국민은행을 중심으로 오토데스크, 솔브레인까지 동시에 운영하면서,<br>
+    스킬플로 온보딩을 직접 교육하고, 강사를 관리하고, 플랫폼팀과 소통하고,<br>
+    신규 인력을 케어하는 — 모든 것이 여경님을 거쳐가는 달이었습니다.<br><br>
+    그리고 3월 26일, Claude Code를 처음 만났습니다.<br>
+    "이걸로 뭘 할 수 있을까?"라는 호기심이 시작된 날.<br>
+    그로부터 5일 만에 교안검수 스킬을 만들어냈습니다.
+  </div>
+</div>
+
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#10024;</span> 이번 달 인상적이었던 순간들</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>토요일의 여경님</h3>
+      <p>3/7 토요일 8시간, 3/28 토요일 4시간. KB 집합교육을 위해 주말 출근. 밤에는 교안 검수와 프로젝트 평가 구글폼을 만들고 있었습니다. "강사님, 명일 프로젝트 관련 안내자료 참고 차 내용 전달드립니다!" — 금요일 밤 11시 41분의 메시지.</p>
+    </div>
+    <div class="card">
+      <h3>김상모 강사님의 편지</h3>
+      <p>"매주 강의 자료를 꼼꼼히 검토해 주시고, 수강생분들의 작은 피드백 하나하나까지 놓치지 않고 함께 고민해 주셨다" — 4주간 함께한 강사님이 보낸 감사의 말. 여경님은 이걸 슬랙에 공유하며 "여경 오열 중...."이라고 썼습니다.</p>
+    </div>
+    <div class="card">
+      <h3>3월 26일의 시작</h3>
+      <p>cc-tutor-om 커리큘럼으로 Claude Code 학습을 시작했습니다. M1 "지금 바로 시작하기"부터 M4 "워크플로 통합"까지 — 개발자가 아닌 OM이 코드와 자동화의 세계에 발을 들인 날입니다.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#128161;</span> 3월의 성장 포인트</h2>
+  <div class="card">
+    <p>3월은 '잘하는 것을 더 잘하게 된' 달이라기보다, '할 수 있는 것의 범위가 넓어진' 달이었습니다.</p>
+    <ul>
+      <li>스킬플로 온보딩을 <strong>직접 교육</strong>할 수 있을 만큼의 플랫폼 전문성</li>
+      <li>KB 수강생 중복계정 이슈를 <strong>스스로 디버깅</strong>하고 해결 프로세스까지 정리</li>
+      <li>Claude Code 학습 시작 후 5일 만에 <strong>교안검수 자동화 스킬</strong> 생성</li>
+      <li>"기술 용어의 유래가 뭐야?"라고 물어보는 <strong>호기심</strong> — 이게 가장 큰 성장 엔진입니다</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ==================== PART 2: 슬랙 & 이메일 분석 ==================== -->
+<div class="part-divider">
+  <div class="part-number">Part 2</div>
+  <div class="part-title">업무 분석</div>
+  <div class="part-subtitle">슬랙 대화 + 이메일 기반 종합 분석</div>
+</div>
+
+<!-- 정량 개요 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#128202;</span> 3월 한눈에 보기</h2>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="number">4+</div><div class="label">담당 고객사</div></div>
+    <div class="stat-card warm"><div class="number">50+</div><div class="label">발송 이메일</div></div>
+    <div class="stat-card green"><div class="number">8+</div><div class="label">활동 채널</div></div>
+    <div class="stat-card pink"><div class="number">4.8</div><div class="label">KB 만족도 (5점)</div></div>
+    <div class="stat-card"><div class="number">12h+</div><div class="label">주말 근무</div></div>
+    <div class="stat-card warm"><div class="number">6+</div><div class="label">강사 관리</div></div>
+  </div>
+</div>
+
+<!-- 담당 고객사 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#127970;</span> 담당 고객사 & 프로젝트</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>고객사</th><th>프로젝트</th><th>역할</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>KB국민은행</strong> (메인)</td>
+        <td>ACE Academy - AI기반 프로그래밍 & Agent 구현 맛보기 (Step1)<br>ACE Academy - 클라우드 네이티브 입문 (Step2)<br>ACE Academy - Agent 기획설계구현 (Step2)<br><em>* KB 전 계열사(캐피탈, 증권, 손해보험, 라이프생명, 국민카드) 수강생 포함</em></td>
+        <td>OM - 스킬플로 세팅, 교안검수, 강사관리, 수강생 관리, 정산, 수료결과 관리</td>
+      </tr>
+      <tr>
+        <td><strong>KB국민은행</strong></td>
+        <td>신입행원 AI 로우코딩 과정 (별도)</td>
+        <td>OM - 정산 관리 (세금계산서 발행, 요청공문 처리)</td>
+      </tr>
+      <tr>
+        <td><strong>오토데스크</strong></td>
+        <td>온라인 교육 운영</td>
+        <td>OM - 수강신청 입과, 크레딧 잔액 관리, 수강 현황 안내</td>
+      </tr>
+      <tr>
+        <td><strong>솔브레인</strong></td>
+        <td>데이터 분석 역량 함양 과정 (고급)</td>
+        <td>OM - 스티비 안내메일, 온라인 세팅, 테스트 발송</td>
+      </tr>
+      <tr>
+        <td><strong>삼성전자</strong></td>
+        <td>DX AI Essential Plus</td>
+        <td>OM - LXP(스킬플로) 초기 구축 지원</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 주차별 타임라인 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#128197;</span> 주차별 활동 타임라인</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="week">1주차 (3/1 ~ 3/8)</div>
+      <h4>스킬플로 온보딩 & KB Step1 시작</h4>
+      <p>3/3~4 스킬플로 온보딩 교육 직접 진행 | 솔브레인 안내메일 발송(스티비) | 식권대장 정산 | <strong>3/7(토) 8시간 근무</strong> - KB 집합 Step1 현장 운영 | 만족도 설문 결과 4.8/5점 공유</p>
+    </div>
+    <div class="timeline-item">
+      <div class="week">2주차 (3/9 ~ 3/15)</div>
+      <h4>KB 온라인 세팅 & 이슈 대응</h4>
+      <p>KB 온라인 세팅 | 사이버 수강생 문의 응대 | 중복계정 이슈 디버깅 | 평가결과 추출 중 스킬플로 이슈 발견 | 세금계산서 발행 요청 | 식권대장 확인</p>
+    </div>
+    <div class="timeline-item">
+      <div class="week">3주차 (3/16 ~ 3/22)</div>
+      <h4>오토데스크 복귀 & 플랫폼 이슈</h4>
+      <p>오토데스크 수강신청 입과, 추가가입자 처리 | KB 수강생 중복계정 원인 분석 | 스킬플로 묶음상품 수강권 자동발급 이슈 추적</p>
+    </div>
+    <div class="timeline-item">
+      <div class="week">4주차 (3/23 ~ 3/31)</div>
+      <h4>Step2 대비 총력전 & Claude 시작</h4>
+      <p>Step2 입과자 명단 정리 및 KB 각 계열사 담당자에게 안내 메일 대량 발송 (3/30) | 강사 4명 사전안내 (이한준, 박창렴, 이성민, 송소연) + 코치 안내 | KB 수료결과 논의 (김보희 과장) | 사업자등록증 변경 처리 | 노트북 렌탈 문의 | <strong>3/28(토) 4시간 근무</strong> - Step1 마지막 현장 운영 | 김상모 강사 프로젝트 결과물 정리 | <strong>3/26 Claude Code 학습 시작</strong> | 3/29 새벽 1시 - 이한준 강사 메일 답신</p>
+    </div>
+  </div>
+</div>
+
+<!-- 주변 사람들의 평가 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#128172;</span> 주변 사람들은 나를 어떻게 보는가</h2>
+
+  <div class="quote-box">
+    "여경님이 온라인 관련해서 봐주시면 늘 마음의 안심이 온답니다~"
+    <div class="source">— 서정연 (3/24)</div>
+  </div>
+
+  <div class="quote-box">
+    "그럼 1팀 무너져요" / "천원씩 내고 물으라고 해요"
+    <div class="source">— 강다현, 여경님의 대체불가능성에 대해</div>
+  </div>
+
+  <div class="quote-box">
+    "매주 강의 자료를 꼼꼼히 검토해 주시고, 수강생분들의 작은 피드백 하나하나까지 놓치지 않고 함께 고민해 주셨다"
+    <div class="source">— 김상모 강사, 4주차 감사 편지 (3/30)</div>
+  </div>
+
+</div>
+
+<!-- 대화 스타일 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#128488;</span> 대화 스타일 분석</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>말투 & 톤</h3>
+      <ul>
+        <li>기본 톤: 친근하고 감정 풍부한 구어체</li>
+        <li>특징적 어미: "~에여", "~해주세염", "~임니다"</li>
+        <li>말줄임표(...): 거의 모든 메시지에 등장</li>
+        <li>"근데"로 문장 시작: 본인도 자각 중</li>
+        <li>감탄사: "아잇...", "오호...", "엥", "오마갓"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>채널별 톤 스위칭</h3>
+      <ul>
+        <li>공식 채널: 불릿포인트, 링크 첨부, 구조화된 글</li>
+        <li>DM: 2~3초 간격 짧은 메시지 연타</li>
+        <li>이메일: "잘 하셨는지요 :)", "편안한 저녁 보내시길" 등 정중하고 따뜻한 비즈니스 톤</li>
+        <li>동료 칭찬: "우주최강 일잘러", "역시 신의 손"</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 소통 네트워크 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#127760;</span> 소통 네트워크</h2>
+  <div class="chart-container">
+    <canvas id="networkChart" height="280"></canvas>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr><th>관계</th><th>사람</th><th>소통 유형</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>KB 운영팀</td><td>이주연, 김지혜B, 최정연, 이은서</td><td>업무 지시/확인, 강사료 논의, 명단 관리</td></tr>
+      <tr><td>동료</td><td>이현정, 강다현, 김정선</td><td>신뢰 기반 수평적, 업무 허브</td></tr>
+      <tr><td>오토데스크 LD</td><td>김동찬</td><td>수강신청/라이선스 협업</td></tr>
+      <tr><td>상위 리더</td><td>황초롱(팀장급), 김별(팀장)</td><td>에스컬레이션, 휴일근무 승인</td></tr>
+      <tr><td>강사</td><td>김상모, 이한준, 박창렴, 이성민, 송소연</td><td>교안 검수, 강의 안내, 평가 논의</td></tr>
+      <tr><td>플랫폼/기술</td><td>이은지, 이나경, 유민선, 성혜영</td><td>스킬플로 이슈, 수강권, BO 세팅</td></tr>
+      <tr><td>고객사 담당</td><td>김보희(KB), 정경미(오토데스크), 김유진(KB)</td><td>수료결과 논의, 정산, 수강현황</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ==================== PART 3: 성과 포트폴리오 ==================== -->
+<div class="part-divider">
+  <div class="part-number">Part 3</div>
+  <div class="part-title">성과 포트폴리오</div>
+  <div class="part-subtitle">성과평가 & 경력기술서용</div>
+</div>
+
+<!-- 정량 지표 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#128200;</span> 핵심 정량 지표</h2>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="number">4</div><div class="label">동시 운영 고객사</div></div>
+    <div class="stat-card warm"><div class="number">5+</div><div class="label">KB 계열사 명단 관리</div></div>
+    <div class="stat-card green"><div class="number">4.8</div><div class="label">교육 만족도 /5점</div></div>
+    <div class="stat-card pink"><div class="number">19</div><div class="label">Step1 전원 수료</div></div>
+    <div class="stat-card"><div class="number">6</div><div class="label">관리 강사 수</div></div>
+    <div class="stat-card warm"><div class="number">50+</div><div class="label">대외 이메일 발송</div></div>
+  </div>
+</div>
+
+<!-- STAR 형식 성과 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#11088;</span> 핵심 성과 (STAR 형식)</h2>
+
+  <div class="star-item">
+    <h4>1. KB Step1 전원 수료 달성</h4>
+    <p>
+      <span class="star-label star-s">Situation</span> KB국민은행 AI기반 프로그래밍 & Agent 구현 과정(4주), 수강생 19명. 중간에 부고 및 결석 이슈 발생.<br>
+      <span class="star-label star-t">Task</span> 수강생 전원 수료를 위한 운영 총괄 및 이슈 해결.<br>
+      <span class="star-label star-a">Action</span> 결석자에 대한 부고 증빙서류 확보 및 KB 과장과 출석 인정 논의. 강사와 밀착 소통하여 교안 검수, 평가 기준 조율, 프로젝트 구글폼 직접 설계. 주말 현장 운영 직접 수행.<br>
+      <span class="star-label star-r">Result</span> <strong>수강생 19명 전원 수료</strong>. 교육 만족도 4.8/5점 달성. 강사로부터 감사 편지 수신.
+    </p>
+  </div>
+
+  <div class="star-item">
+    <h4>2. KB 5개 계열사 Step2 입과 총괄</h4>
+    <p>
+      <span class="star-label star-s">Situation</span> KB 그룹 전 계열사(국민은행, 캐피탈, 증권, 손해보험, 라이프생명, 국민카드) 대상 Step2 과정 2개 동시 개설 필요.<br>
+      <span class="star-label star-t">Task</span> 각 계열사 담당자에게 최종 확정 명단 전달 및 사전 안내 메일 발송 총괄.<br>
+      <span class="star-label star-a">Action</span> 3/30 하루 동안 6개 계열사 담당자에게 명단 확인 메일 일괄 발송. 강사 4명 + 코치 2명에게 강의 안내 메일 작성 및 발송. 노트북 렌탈, GPT 유료계정 확보, AWS 계정 생성 등 교육 인프라 준비.<br>
+      <span class="star-label star-r">Result</span> 2개 Step2 과정(Agent 기획설계구현 28명 + 클라우드 네이티브 13명) 4/4 정상 개강.
+    </p>
+  </div>
+
+  <div class="star-item">
+    <h4>3. 스킬플로 온보딩 교육 독립 수행</h4>
+    <p>
+      <span class="star-label star-s">Situation</span> 신규 입사자/담당자에게 스킬플로 플랫폼 사용법 교육이 필요한 상황.<br>
+      <span class="star-label star-t">Task</span> 매뉴얼 기반 시연+실습으로 온보딩 교육 직접 진행.<br>
+      <span class="star-label star-a">Action</span> 3/3~4 이틀간 devVPN 설치부터 BO 권한 부여, 스테이징 서버 접속까지 전 과정을 직접 교육. 화면 캡처 요청 등 교육생 눈높이에 맞춘 진행.<br>
+      <span class="star-label star-r">Result</span> 온보딩 대상자 전원 BO 접근 가능 상태로 완료. "여경님이 온라인 관련해서 봐주시면 늘 마음의 안심" 평가 획득.
+    </p>
+  </div>
+
+  <div class="star-item">
+    <h4>4. 멀티 고객사 동시 운영</h4>
+    <p>
+      <span class="star-label star-s">Situation</span> KB국민은행(메인) + 오토데스크 + 솔브레인 + 삼성전자(보조) 4개 고객사를 한 달간 동시 운영.<br>
+      <span class="star-label star-t">Task</span> 각 고객사별 상이한 운영 방식, 일정, 담당자와의 소통을 병렬적으로 처리.<br>
+      <span class="star-label star-a">Action</span> KB: 주말 현장 운영 + 평일 온라인 관리. 오토데스크: 수강신청 입과 및 크레딧 잔액 관리. 솔브레인: 안내메일 세팅 및 테스트 발송. 삼성전자: 현장 보조 지원.<br>
+      <span class="star-label star-r">Result</span> 4개 고객사 동시 운영 안정적 수행. 단일 이슈 없이 3월 과정 전체 완료.
+    </p>
+  </div>
+</div>
+
+<!-- 역량 키워드 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#127942;</span> 역량 키워드</h2>
+  <div class="tag-cloud">
+    <span class="tag tag-primary">멀티태스킹</span>
+    <span class="tag tag-primary">플랫폼 전문성 (스킬플로)</span>
+    <span class="tag tag-warm">대외 커뮤니케이션</span>
+    <span class="tag tag-warm">강사 관리</span>
+    <span class="tag tag-green">교안 품질관리</span>
+    <span class="tag tag-green">이슈 디버깅</span>
+    <span class="tag tag-pink">관계 중심 리더십</span>
+    <span class="tag tag-pink">자동화 도입 의지</span>
+    <span class="tag tag-primary">주도적 문제해결</span>
+    <span class="tag tag-warm">교육 운영 총괄</span>
+  </div>
+</div>
+
+<!-- 경력기술서용 요약문 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#128221;</span> 경력기술서용 요약문</h2>
+  <div class="resume-box">
+    <h3>2026년 3월 업무 요약</h3>
+    <p>
+      패스트캠퍼스 기업교육1팀 OM으로서 KB국민은행 ACE Academy를 중심으로 4개 고객사 교육 과정을 동시 운영하였습니다.
+      KB국민은행 AI기반 프로그래밍 & Agent 구현 과정(4주, 19명)을 총괄 운영하여 <strong>수강생 전원 수료</strong> 및 <strong>만족도 4.8/5점</strong>을 달성하였으며,
+      후속 과정인 Step2(Agent 기획설계구현, 클라우드 네이티브 입문) 2개 과정의 <strong>5개 KB 계열사 입과 프로세스</strong>를 총괄 진행하였습니다.
+      강사 6명의 계약, 교안 검수, 강의 안내를 직접 수행하였으며,
+      스킬플로 플랫폼 온보딩 교육을 독립적으로 진행하여 조직 내 플랫폼 전문가로서의 역할을 수행하였습니다.
+      오토데스크, 솔브레인 등 병렬 운영 고객사의 안정적 운영을 병행하였으며,
+      스킬플로 수강권 자동발급 이슈 등 플랫폼 기술 이슈에 대해서도 자체적으로 원인을 분석하고 개발팀과 직접 소통하여 해결하였습니다.
+    </p>
+  </div>
+</div>
+
+<!-- 주의 신호 -->
+<div class="section">
+  <h2 class="section-title"><span class="icon">&#9888;</span> 주의 신호</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>주말 근무 지속</h3>
+      <p>3/7(토) 8시간, 3/28(토) 4시간 — KB 집합과정 때문에 토요일 근무 반복. "도닦기 수행 +NN일차" 표현에서 반복되는 부담 자각.</p>
+    </div>
+    <div class="card">
+      <h3>야간 업무</h3>
+      <p>3/27 밤 10시~11시 교안 검수 및 프로젝트 자료 준비. 3/29 새벽 1시 강사 메일 답신. 업무 경계 설정이 필요한 시점.</p>
+    </div>
+    <div class="card">
+      <h3>질문 과집중</h3>
+      <p>"온라인의 안심"이라는 평가의 이면 — 온라인/플랫폼 관련 모든 질문이 여경님에게 집중되는 구조. 지식 분산이 필요.</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>이 리포트는 슬랙 검색 API, Gmail API, 그리고 Claude의 관찰을 기반으로 작성되었습니다.</p>
+  <p>2026. 03 월간 리포트 v2 | 작성일 2026-04-13</p>
+</div>
+
+<!-- CHARTS -->
+<script>
+new Chart(document.getElementById('networkChart'), {
+  type: 'bar',
+  data: {
+    labels: ['이주연', '김지혜B', '최정연', '이현정', '김정선', '김동찬', '강다현', '이은서', '이은지'],
+    datasets: [{
+      label: '소통 빈도 (추정)',
+      data: [95, 80, 60, 55, 50, 35, 30, 25, 20],
+      backgroundColor: [
+        'rgba(99,102,241,0.7)', 'rgba(99,102,241,0.6)', 'rgba(99,102,241,0.5)',
+        'rgba(167,139,250,0.6)', 'rgba(167,139,250,0.5)', 'rgba(167,139,250,0.4)',
+        'rgba(245,158,11,0.5)', 'rgba(245,158,11,0.4)', 'rgba(245,158,11,0.3)'
+      ],
+      borderRadius: 8,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      title: { display: true, text: '3월 소통 빈도 (슬랙 + 이메일)', color: '#a5b4fc', font: { size: 14 } }
+    },
+    scales: {
+      x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
+      y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(99,102,241,0.08)' } }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
